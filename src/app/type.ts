@@ -1,0 +1,30 @@
+export interface NewsResponse {
+    success: boolean;
+    count: number;
+    cachedAt: string;
+    data: NewsCategory[];
+}
+
+export interface NewsCategory {
+    title: string;
+    curationId: string;
+    curationType: string;
+    link: string | null;
+    count: number;
+    articles: Article[];
+}
+
+export interface Article {
+    id: string;
+    title: string;
+    description: string;
+    link: string;
+    imageUrl: string;
+    imageAlt: string;
+    category: string;
+    type: string;
+    isLive: boolean;
+    firstPublished: string | null;
+    lastPublished: string | null;
+    source: string;
+}
