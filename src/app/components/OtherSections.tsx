@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { NewsCategory } from '../type';
+import Link from 'next/link';
 
 interface OtherSectionsProps {
   news: NewsCategory | undefined;
@@ -87,52 +88,56 @@ const OtherSectionsPage = ({ news }: OtherSectionsProps) => {
             </div>
 
           ) : (
-
-            /* Regular News Card */
-            <article
+            <Link
               key={article.id}
-              className="group flex h-125 flex-col overflow-hidden rounded-2xl border border-base-200/80 bg-base-100 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-red-500/30 hover:shadow-xl hover:shadow-red-950/5"
+              href={`/news/${news?.curationId}`}
+              className="block"
             >
-              {/* News Image */}
-              <figure className="relative aspect-16/10 w-full shrink-0 overflow-hidden bg-base-200">
-                <Image
-                  src={article.imageUrl}
-                  width={400}
-                  height={300}
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                  alt={article.imageAlt}
-                />
+              {/* Regular News Card */}
+              <article
+                className="group flex h-125 flex-col overflow-hidden rounded-2xl border border-base-200/80 bg-base-100 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-red-500/30 hover:shadow-xl hover:shadow-red-950/5"
+              >
+                {/* News Image */}
+                <figure className="relative aspect-16/10 w-full shrink-0 overflow-hidden bg-base-200">
+                  <Image
+                    src={article.imageUrl}
+                    width={400}
+                    height={300}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                    alt={article.imageAlt}
+                  />
 
-                <span className="absolute left-3.5 top-3.5 rounded-full bg-red-600/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-white shadow-sm backdrop-blur-sm">
-                  {article.category}
-                </span>
-              </figure>
-
-              {/* News Content */}
-              <div className="flex flex-1 flex-col p-6">
-                <h2 className="line-clamp-2 text-lg font-bold leading-snug text-base-content transition-colors duration-200 group-hover:text-red-600">
-                  {article.title}
-                </h2>
-
-                <p className="mt-2.5 line-clamp-6 text-sm leading-relaxed text-base-content/70">
-                  {article.description}
-                </p>
-
-                {/* Read More */}
-                <div className="mt-auto pt-4">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-red-600 transition-colors group-hover:text-red-700">
-                    বিস্তারিত পড়ুন
-                    <span className="transition-transform duration-200 group-hover:translate-x-1">
-                      →
-                    </span>
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-red-600/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-white shadow-sm backdrop-blur-sm">
+                    {article.category}
                   </span>
+                </figure>
+
+                {/* News Content */}
+                <div className="flex flex-1 flex-col p-6">
+                  <h2 className="line-clamp-2 text-lg font-bold leading-snug text-base-content transition-colors duration-200 group-hover:text-red-600">
+                    {article.title}
+                  </h2>
+
+                  <p className="mt-2.5 line-clamp-6 text-sm leading-relaxed text-base-content/70">
+                    {article.description}
+                  </p>
+
+                  {/* Read More */}
+                  <div className="mt-auto pt-4">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-red-600 transition-colors group-hover:text-red-700">
+                      বিস্তারিত পড়ুন
+                      <span className="transition-transform duration-200 group-hover:translate-x-1">
+                        →
+                      </span>
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </Link>
           )
-        ))}
-      </div>
+          ))}
     </div>
+      </div >
   );
 };
 

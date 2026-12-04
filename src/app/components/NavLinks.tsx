@@ -15,6 +15,7 @@ const NavLinksPage = async () => {
 
     const navs: navsType[] = data.data;
     const filterNavs = navs.filter(n => n.scrapable);
+    
     return (
         <div className="flex gap-5 justify-center">
             <Link href={"/"} className="hover:text-red-500">হোম</Link>

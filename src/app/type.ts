@@ -64,3 +64,77 @@ export interface CategoryNewsResponse {
     pageCount: number;
     data: Article[];
 }
+
+export interface ArticleDetailsResponse {
+    success: boolean;
+    cachedAt: string;
+    data: ArticleDetails;
+}
+
+export interface ArticleDetails {
+    id: string;
+    title: string;
+    description: {
+        blocks: DescriptionBlock[];
+    };
+    link: string;
+    firstPublished: string;
+    lastPublished: string;
+    byline: Byline[];
+    topics: Topic[];
+    tags: string[];
+    imageUrl: string;
+    body: ArticleBody[];
+    text: string;
+    wordCount: number;
+    source: string;
+    sourceUrl: string;
+}
+
+export interface DescriptionBlock {
+    type: string;
+    model: {
+        blocks: {
+            type: string;
+            model: {
+                text: string;
+                blocks: {
+                    type: string;
+                    model: {
+                        text: string;
+                        attributes: unknown[];
+                    };
+                }[];
+            };
+        }[];
+    };
+}
+
+export interface Byline {
+    name: string;
+    role: string;
+}
+
+export interface Topic {
+    id: string;
+    name: string;
+}
+
+export type ArticleBody =
+    | {
+        type: 'text';
+        text: string;
+    }
+    | {
+        type: 'subheading';
+        text: string;
+    }
+    | {
+        type: 'image';
+        url: string;
+        width: number;
+        height: number;
+        caption: string | null;
+        altText: string | null;
+        copyrightHolder: string | null;
+    };
