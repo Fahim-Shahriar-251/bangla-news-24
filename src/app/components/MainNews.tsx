@@ -13,7 +13,7 @@ const MainNewsPage = ({ news }: MainNewsProps) => {
     console.log("Other News:", otherNews);
     return (
         <div>
-            <div className="h-121.25 rounded-xl card bg-base-100 overflow-hidden border border-base-200 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div className="group overflow-hidden rounded-xl border border-base-200 bg-base-100 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-lg">
 
                 {/* News Image */}
                 <figure className="relative overflow-hidden">

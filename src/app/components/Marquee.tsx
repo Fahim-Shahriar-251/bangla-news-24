@@ -32,7 +32,6 @@ const MarqueePage = async () => {
     const resData: NewsResponse = await res.json();
 
     const headlines = resData.data;
-    console.log(headlines);
 
     return (
         <div className="w-full bg-red-700 shadow-sm">
