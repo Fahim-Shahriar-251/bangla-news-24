@@ -91,10 +91,10 @@ const OtherSectionsPage = ({ news }: OtherSectionsProps) => {
             /* Regular News Card */
             <article
               key={article.id}
-              className="group flex h-[500px] flex-col overflow-hidden rounded-2xl border border-base-200/80 bg-base-100 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-red-500/30 hover:shadow-xl hover:shadow-red-950/5"
+              className="group flex h-125 flex-col overflow-hidden rounded-2xl border border-base-200/80 bg-base-100 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-red-500/30 hover:shadow-xl hover:shadow-red-950/5"
             >
               {/* News Image */}
-              <figure className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-base-200">
+              <figure className="relative aspect-16/10 w-full shrink-0 overflow-hidden bg-base-200">
                 <Image
                   src={article.imageUrl}
                   width={400}
