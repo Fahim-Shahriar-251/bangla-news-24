@@ -116,18 +116,13 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
                 {/* Breadcrumb Navigation */}
                 <nav className="mb-8 flex items-center gap-2 text-sm text-base-content/50">
 
-                    <Link
-                        href="/"
-                        className="transition-colors hover:text-red-500"
-                    >
-                        হোম
+                    <Link href="/">
+                        <div className="mt-auto pt-4">
+                            <span className="text-xl text-gray-600 hover:text-red-600">
+                               ← হোমে ফিরে যান
+                            </span>
+                        </div>
                     </Link>
-
-                    <span>/</span>
-
-                    <span className="font-medium text-base-content/70">
-                        সংবাদ বিস্তারিত
-                    </span>
 
                 </nav>
 
