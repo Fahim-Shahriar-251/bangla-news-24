@@ -114,7 +114,7 @@ const OtherSectionsPage = ({ news }: OtherSectionsProps) => {
                   {article.title}
                 </h2>
 
-                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-base-content/70">
+                <p className="mt-2.5 line-clamp-6 text-sm leading-relaxed text-base-content/70">
                   {article.description}
                 </p>
 

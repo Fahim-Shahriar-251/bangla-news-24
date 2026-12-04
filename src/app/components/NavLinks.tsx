@@ -19,7 +19,7 @@ const NavLinksPage = async () => {
         <div className="flex gap-5 justify-center">
             <Link href={"/"} className="hover:text-red-500">হোম</Link>
             {
-                filterNavs.map((n, i) => <Link className="hover:text-red-500" key={i} href={n.slug}>{n.title}</Link>)
+                filterNavs.map((n, i) => <Link className="hover:text-red-500" key={i} href={`/category/${n.slug}`}>{n.title}</Link>)
             }
         </div>
     );

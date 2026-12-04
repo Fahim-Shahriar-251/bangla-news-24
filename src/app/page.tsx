@@ -31,8 +31,6 @@ export default async function Home() {
 
 	return (
 		<div>
-			<MarqueePage></MarqueePage>
-
 			<div className="grid grid-cols-3 mx-auto max-w-7xl gap-7 px-4 py-6 sm:px-6 lg:px-8">
 
 				{/* News Section */}

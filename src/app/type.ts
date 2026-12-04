@@ -52,3 +52,15 @@ export interface MostReadArticle {
     source: string;
     rank: number;
 }
+
+export interface CategoryNewsResponse {
+    success: boolean;
+    count: number;
+    cachedAt: string;
+    slug: string;
+    topicId: string;
+    title: string;
+    page: number;
+    pageCount: number;
+    data: Article[];
+}

@@ -3,6 +3,7 @@ import { Noto_Serif_Bengali } from "next/font/google";
 import "./globals.css"
 import HeaderPage from "./components/Header";
 import Footer from "./components/Footer";
+import MarqueePage from "./components/Marquee";
 
 const notSerifBengali = Noto_Serif_Bengali({
   subsets: ["latin", "bengali"],
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <div>
           <HeaderPage></HeaderPage>
+          <MarqueePage></MarqueePage>
         </div>
         {children}
         <Footer></Footer>
