@@ -1,5 +1,4 @@
 import MainNewsPage from "./components/MainNews";
-import MarqueePage from "./components/Marquee";
 import MostReadSectionPage from "./components/MostReadSection";
 import OhterNewsPage from "./components/OtherNews";
 import OtherSectionsPage from "./components/OtherSections";
@@ -13,9 +12,7 @@ export default async function Home() {
 
 	const sections: NewsCategory[] = resData.data;
 
-
 	const mainNews = sections[0].articles;
-
 
 	const ohterSections: NewsCategory[] = sections.slice(1);
 
@@ -28,57 +25,56 @@ export default async function Home() {
 	const otherNews = ohterSections.find((item) => item.title === "অন্যান্য খবর");
 	const socialHandles = ohterSections.find((item) => item.title === "সামাজিক মাধ্যমে বিবিসি বাংলা");
 
-
 	return (
-		<div>
-			<div className="grid grid-cols-3 mx-auto max-w-7xl gap-7 px-4 py-6 sm:px-6 lg:px-8">
+		<div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-7">
 
 				{/* News Section */}
-				<div className="col-span-2 grid grid-cols-2 gap-4">
+				<div className="min-w-0 lg:col-span-2">
 
-					<div>
-						<MainNewsPage news={mainNews} />
+					{/* Main News */}
+					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+						<div className="min-w-0">
+							<MainNewsPage news={mainNews} />
+						</div>
+
+						<div className="min-w-0">
+							<OhterNewsPage news={mainNews} />
+						</div>
+
 					</div>
 
-					<div>
-						<OhterNewsPage news={mainNews} />
+					{/* Other News Sections */}
+					<div className="mt-6 space-y-7 sm:mt-8 sm:space-y-9">
+
+						<OtherSectionsPage news={selectedNews} />
+
+						<OtherSectionsPage news={bangladeshNews} />
+
+						<OtherSectionsPage news={indianNews} />
+
+						<OtherSectionsPage news={internationalNews} />
+
+						<OtherSectionsPage news={healthNews} />
+
+						<OtherSectionsPage news={videoNews} />
+
+						<OtherSectionsPage news={otherNews} />
+
+						<OtherSectionsPage news={socialHandles} />
+
 					</div>
 
-					{/* Ohter sections */}
-					<div className="col-span-2">
-						<OtherSectionsPage news={selectedNews}></OtherSectionsPage>
-					</div>
-					<div className="col-span-2">
-						<OtherSectionsPage news={bangladeshNews}></OtherSectionsPage>
-					</div>
-					<div className="col-span-2">
-						<OtherSectionsPage news={indianNews}></OtherSectionsPage>
-					</div>
-					<div className="col-span-2">
-						<OtherSectionsPage news={internationalNews} ></OtherSectionsPage>
-					</div>
-					<div className="col-span-2">
-						<OtherSectionsPage news={healthNews} ></OtherSectionsPage>
-					</div>
-					<div className="col-span-2">
-						<OtherSectionsPage news={videoNews} ></OtherSectionsPage>
-					</div>
-					<div className="col-span-2">
-						<OtherSectionsPage news={otherNews} ></OtherSectionsPage>
-					</div>
-					<div className="col-span-2">
-						<OtherSectionsPage news={socialHandles} ></OtherSectionsPage>
-					</div>
-					
 				</div>
 
 				{/* Most Read Section */}
-				<div className="col-span-1">
-					<MostReadSectionPage></MostReadSectionPage>
-				</div>
+				<aside className="min-w-0 lg:col-span-1">
+					<MostReadSectionPage />
+				</aside>
 
 			</div>
-
 
 		</div>
 	);
