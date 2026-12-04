@@ -28,3 +28,27 @@ export interface Article {
     lastPublished: string | null;
     source: string;
 }
+
+export interface MostReadNewsResponse {
+    success: boolean;
+    count: number;
+    cachedAt: string;
+    generated: string;
+    data: MostReadArticle[];
+}
+
+export interface MostReadArticle {
+    id: string;
+    title: string;
+    description: string | null;
+    link: string;
+    imageUrl: string | null;
+    imageAlt: string | null;
+    category: string;
+    type: string;
+    isLive: boolean;
+    firstPublished: string;
+    lastPublished: string | null;
+    source: string;
+    rank: number;
+}

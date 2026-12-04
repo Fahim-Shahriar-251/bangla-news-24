@@ -89,43 +89,46 @@ const OtherSectionsPage = ({ news }: OtherSectionsProps) => {
           ) : (
 
             /* Regular News Card */
-            <div
+            <article
               key={article.id}
-              className="group overflow-hidden rounded-xl border border-base-200 bg-base-100 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-lg"
+              className="group flex h-[500px] flex-col overflow-hidden rounded-2xl border border-base-200/80 bg-base-100 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-red-500/30 hover:shadow-xl hover:shadow-red-950/5"
             >
               {/* News Image */}
-              <figure className="relative overflow-hidden">
+              <figure className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-base-200">
                 <Image
                   src={article.imageUrl}
                   width={400}
                   height={300}
-                  className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   alt={article.imageAlt}
                 />
 
-                <span className="absolute left-3 top-3 rounded bg-red-700 px-3 py-1 text-xs font-semibold text-white shadow">
+                <span className="absolute left-3.5 top-3.5 rounded-full bg-red-600/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-white shadow-sm backdrop-blur-sm">
                   {article.category}
                 </span>
               </figure>
 
               {/* News Content */}
-              <div className="card-body gap-3 p-5">
-                <h2 className="text-xl font-bold leading-snug text-base-content transition-colors duration-200 group-hover:text-red-700">
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="line-clamp-2 text-lg font-bold leading-snug text-base-content transition-colors duration-200 group-hover:text-red-600">
                   {article.title}
                 </h2>
 
-                <p className="line-clamp-4 text-sm leading-7 text-base-content/70">
+                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-base-content/70">
                   {article.description}
                 </p>
 
                 {/* Read More */}
-                <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-red-600 transition-all duration-200 group-hover:gap-2">
-                  বিস্তারিত পড়ুন
-                  <span>→</span>
-                </span>
+                <div className="mt-auto pt-4">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-red-600 transition-colors group-hover:text-red-700">
+                    বিস্তারিত পড়ুন
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </span>
+                </div>
               </div>
-            </div>
-
+            </article>
           )
         ))}
       </div>
