@@ -55,7 +55,7 @@ const MarqueePage = async () => {
                 {/* Headlines Marquee */}
                 <MarqueeText
                     direction="right"
-                    duration={18}
+                    duration={10}
                     className="flex items-center text-sm font-bold"
                 >
                     {headlines.map((h) => (
