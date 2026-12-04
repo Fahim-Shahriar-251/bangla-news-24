@@ -11,6 +11,20 @@ interface DetailNewsProps {
     }>;
 }
 
+// Build a comparable key from an image URL (file name only, no size/extension/query)
+const getImageKey = (url?: string): string => {
+    if (!url) return '';
+
+    try {
+        const { pathname } = new URL(url);
+        const fileName = pathname.split('/').filter(Boolean).pop() ?? '';
+        return fileName.split('.')[0].toLowerCase();
+    } catch {
+        const clean = url.split('?')[0];
+        return (clean.split('/').pop() ?? '').split('.')[0].toLowerCase();
+    }
+};
+
 const DetailNews = async ({ params }: DetailNewsProps) => {
 
     const { newsId } = await params;
@@ -52,6 +66,15 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
         .map((block) => block.model.text)
         .filter(Boolean)
         .join(' ');
+
+
+    // Remove body images that are the same as the featured image
+    const featuredImageKey = getImageKey(news.imageUrl);
+
+    const bodyItems = news.body.filter((item) => {
+        if (item.type !== 'image') return true;
+        return getImageKey(item.url) !== featuredImageKey;
+    });
 
 
     // Render article body
@@ -237,12 +260,7 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
                     {/* Article Body */}
                     <div className="article-content">
 
-                        {news.body
-                            .filter((item) => {
-                                return item.type !== 'image' || item.url !== news.imageUrl;
-                            })
-                            .map((item, index) => renderArticleBody(item, index))
-                        }
+                        {bodyItems.map((item, index) => renderArticleBody(item, index))}
 
                     </div>
 
@@ -255,7 +273,7 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
 
                                 <span className="h-5 w-1 rounded-full bg-red-500"></span>
 
-                                বিষয়বস্তু
+                                বিষয়বস্তু
 
                             </h3>
 
@@ -284,7 +302,7 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
                             <div>
 
                                 <p className="mb-2 text-sm font-medium text-base-content/50">
-                                    মূল সংবাদ প্রকাশিত হয়েছে
+                                    মূল সংবাদ প্রকাশিত হয়েছে
                                 </p>
 
                                 <h3 className="text-xl font-bold text-base-content">
@@ -292,7 +310,7 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
                                 </h3>
 
                                 <p className="mt-1 text-sm text-base-content/50">
-                                    বিস্তারিত জানতে মূল সংবাদটি পড়ুন।
+                                    বিস্তারিত জানতে মূল সংবাদটি পড়ুন।
                                 </p>
 
                             </div>
@@ -304,7 +322,7 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
                                 rel="noopener noreferrer"
                                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-red-500 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-red-500/20"
                             >
-                                মূল সংবাদ পড়ুন
+                                মূল সংবাদ পড়ুন
 
                                 <span>↗</span>
 
