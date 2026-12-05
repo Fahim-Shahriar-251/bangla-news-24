@@ -90,7 +90,7 @@ const OtherSectionsPage = ({ news }: OtherSectionsProps) => {
           ) : (
             <Link
               key={article.id}
-              href={`/news/${news?.curationId}`}
+              href={`/news/${article?.id}`}
               className="block"
             >
               {/* Regular News Card */}

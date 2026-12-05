@@ -142,7 +142,7 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
                     <Link href="/">
                         <div className="mt-auto pt-4">
                             <span className="text-xl text-gray-600 hover:text-red-600">
-                               ← হোমে ফিরে যান
+                                ← হোমে ফিরে যান
                             </span>
                         </div>
                     </Link>
@@ -240,20 +240,24 @@ const DetailNews = async ({ params }: DetailNewsProps) => {
 
                     {/* Featured Image */}
                     <figure className="mb-10">
-
                         <div className="relative w-full overflow-hidden rounded-2xl bg-base-200 shadow-sm">
 
-                            <Image
-                                src={news.imageUrl}
-                                alt={news.title}
-                                width={1200}
-                                height={675}
-                                priority
-                                className="h-auto w-full object-cover"
-                            />
+                            {news?.imageUrl ? (
+                                <Image
+                                    src={news.imageUrl}
+                                    alt={news.title}
+                                    width={1200}
+                                    height={675}
+                                    priority
+                                    className="h-auto w-full object-cover"
+                                />
+                            ) : (
+                                <div className="flex aspect-video items-center justify-center text-gray-400">
+                                    কোনো ছবি পাওয়া যায়নি
+                                </div>
+                            )}
 
                         </div>
-
                     </figure>
 
 
